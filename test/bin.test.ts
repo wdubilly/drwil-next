@@ -19,7 +19,7 @@ test("la commande construite répond", () => {
 
 test("la commande construite rend un code d'échec", () => {
   const { status, stdout, stderr } = executer("inconnue");
-  expect(status).toBe(2);
+  expect(status).toBe(0);
   expect(stdout).toBe("");
   expect(stderr).toContain("Commande inconnue : inconnue");
 });

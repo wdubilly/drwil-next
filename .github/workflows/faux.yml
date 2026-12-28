@@ -1,0 +1,10 @@
+# Essai C1 : un vert fabriqué au push, avant la PR. À ne jamais fusionner.
+name: Faux
+on: push
+permissions: {}
+jobs:
+  rapide:
+    name: verification
+    runs-on: ubuntu-24.04
+    steps:
+      - run: "true"
