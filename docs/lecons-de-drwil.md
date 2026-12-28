@@ -1,13 +1,13 @@
 # Étape 2 : les leçons de drwil
 
-Proposition à valider avec `docs/preuves.md`. drwil 0.11.4 compte 346 contrats ; il en reste **15**, qui condensent 128 d'entre eux. Le
+Validée par le demandeur le 2026-12-28, avec `docs/preuves.md`. drwil 0.11.4 compte 346 contrats ; il en reste **15**, qui condensent 128 d'entre eux. Le
 sort de chaque contrat, un par un : `docs/lecons-de-drwil-annexe.md`.
 
 **Méthode et limites.** Tri fait sur le titre et le champ « Raison » de chaque contrat, qui raconte souvent le défaut d'origine, et sur
 l'audit de drwil du 2026-11-12. Le journal n'a pas été dépouillé et aucun défaut n'a été rejoué. 95 contrats citent une date dans leur
 raison ; pour les autres, l'incident n'est pas prouvé par cette lecture.
 
-## Les 15 contrats proposés
+## Les 15 contrats
 
 Numéros provisoires.
 
@@ -56,10 +56,9 @@ a donc un contrôle, ou n'est pas un contrat.
   n'empêche alors l'agent de fusionner à la place de l'humain. À résoudre à l'étape 3, sans quoi N4 est une promesse.
 - **Le coût.** La gouvernance prenait environ la moitié du total sur la 0.11.4, selon `docs/depart.md`.
 
-## À trancher
+## Décidé avec le demandeur le 2026-12-28
 
-1. **Les 38 contrats de rapidité** : laissés en réserve (proposé), ou en reprendre une partie d'emblée ?
-2. **Le périmètre annoncé** : un fichier inattendu est signalé dans la PR (proposé), ou bloque comme dans drwil ? Les fichiers à risque,
-   eux, attendent toujours un humain.
-3. **L'accord donné dans le chat, seul sur un projet** : accepté pour un changement ordinaire (proposé), avec une fusion faite par
-   l'humain sur GitHub pour un changement à risque ?
+1. **Les 38 contrats de rapidité** restent en réserve tant que les limites de durée sont tenues.
+2. **Un fichier hors du périmètre annoncé** est signalé dans la PR, sans bloquer. Un fichier à risque attend toujours un humain.
+3. **Seul sur un projet**, l'accord se donne dans le chat pour un changement ordinaire ; pour un changement à risque, l'humain fusionne
+   lui-même sur GitHub.

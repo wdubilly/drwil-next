@@ -1,6 +1,6 @@
 # Étape 1 : la liste des preuves
 
-Proposition à valider avec `docs/lecons-de-drwil.md`. Pour chaque étape de `docs/depart.md` : ce qui est prouvé, par quel outil, et
+Validée par le demandeur le 2026-12-28, avec `docs/lecons-de-drwil.md`. Pour chaque étape de `docs/depart.md` : ce qui est prouvé, par quel outil, et
 quand. Rien n'est encore branché ni essayé.
 
 ## Trois états, jamais deux
@@ -59,16 +59,12 @@ Relevé le 2026-12-28 : les outils npm et PyPI ci-dessus existent et ont publié
 2026-12-28, l'API de GitHub y refuse les règles de branche (« Upgrade to GitHub Pro or make this repository public »). `main` n'y
 est donc pas protégée. Le pilote, privé lui aussi, aura le même problème.
 
-| Option | Effet |
-|---|---|
-| Passer à GitHub Pro (compte personnel) ou Team (organisation) | Protection réelle ; coût mensuel, demandé à tout utilisateur au dépôt privé |
-| Rendre le dépôt public | Protection réelle et gratuite ; le code est visible de tous |
-| Rester ainsi | La CI signale sans bloquer : l'installation doit alors afficher « `main` non protégée : non prouvé » |
+**Décidé par le demandeur le 2026-12-28 : ce dépôt passe en public**, ce qui rend la protection gratuite. Elle reste à poser une fois
+le changement fait. Un projet non protégé, lui, affiche « `main` non protégée : non prouvé ».
 
-Proposition : GitHub Pro pour le pilote, et l'affichage honnête pour tout projet non protégé.
+## Reste à trancher
 
-## À trancher
-
-1. La protection de `main` pour le pilote et pour ce dépôt (ci-dessus).
-2. Les tests de mutation : proposition, seulement sur les règles métier et la sécurité, hors de la PR, sans bloquer au début.
-3. Le seuil de couverture du reste du code : 80 % proposé.
+1. La protection de `main` pour le pilote, prévu dans un dépôt privé : une offre payante, ou « non prouvé » affiché.
+2. À l'étape 3, les tests de mutation : proposition, seulement sur les règles métier et la sécurité, hors de la PR, sans bloquer au
+   début.
+3. À l'étape 3, le seuil de couverture du reste du code : 80 % proposé.
