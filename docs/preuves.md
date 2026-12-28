@@ -59,8 +59,8 @@ Relevé le 2026-12-28 : les outils npm et PyPI ci-dessus existent et ont publié
 règles de branche (constaté ici le 2026-12-28). Un projet non protégé affiche donc « `main` non protégée : non prouvé ».
 
 **Ce dépôt est passé en public le 2026-12-28**, sur décision du demandeur. Règles actives sur `main`, relues par l'API : PR obligatoire,
-ni push forcé ni suppression, aucune exception. Il manque la CI verte obligatoire, à ajouter dès que la CI existe (étape 3) : d'ici là,
-une PR rouge peut encore être fusionnée.
+CI verte obligatoire (`verification`, publiée par GitHub Actions), ni push forcé ni suppression, aucune exception. Essai réel :
+`docs/essai-lot-1.md`.
 
 ## Reste à trancher
 
