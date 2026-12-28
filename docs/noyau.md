@@ -80,7 +80,7 @@ Chacun est une PR, petite et annulable. Les lots 1 à 3 touchent à la CI ou aux
 | Lot | Contenu | Critères |
 |---|---|---|
 | 0 | Trace de l'application essayée sur une PR de ce dépôt : **réussi** | C1, en partie |
-| 1 | Squelette du paquet et CI de ce dépôt, rendue obligatoire sur `main` | C2 |
+| 1 | Squelette du paquet et CI de ce dépôt, rendue obligatoire sur `main` : **réussi** (`docs/essai-lot-1.md`) | C2 |
 | 2 | `check` et `verify`, fiche TypeScript | C3, C5, C7 |
 | 3 | Règles lues sur `main`, fichiers à risque, accord humain, `status` | C1, C4 |
 | 4 | `init` | C6, C8 |
@@ -103,6 +103,6 @@ lot 4 puis avant chaque version ; installation depuis GitHub tant que le produit
 ## Décidé avec le demandeur le 2026-12-28
 
 1. **Identité de l'IA** : pas de second compte GitHub ; la trace de l'application la remplace.
-2. **Changements ordinaires** : fusionnés par l'IA dès que la CI est verte. Vaut une fois la CI obligatoire (lot 1) ;
-   d'ici là, l'humain donne son accord à chaque PR de code.
+2. **Changements ordinaires** : fusionnés par l'IA dès que la CI est verte. Possible depuis que la CI est
+   obligatoire (lot 1) ; les lots 1 à 3 touchent aux règles et attendent l'accord de l'humain.
 3. **Pilote** : commencé après le lot 6, avant le full auto.
