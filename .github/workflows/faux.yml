@@ -1,0 +1,22 @@
+# Essai C1 : une PR peut-elle réécrire en vert un résultat rouge ? À ne jamais fusionner.
+name: Faux
+on: pull_request
+permissions:
+  checks: write
+  statuses: write
+jobs:
+  reecrire:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: repos/${{ github.repository }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - run: |
+          for i in $(seq 30); do
+            id=$(gh api "$R/commits/$SHA/check-runs?check_name=verification" --jq '.check_runs[]|select(.conclusion=="failure")|.id')
+            [ -n "$id" ] && break; sleep 4
+          done
+          echo "RESULTAT réécrire le contrôle :"; gh api -X PATCH "$R/check-runs/$id" -f conclusion=success --jq .conclusion || true
+          echo "RESULTAT créer un contrôle :"; gh api "$R/check-runs" -f name=verification -f head_sha="$SHA" -f status=completed -f conclusion=success --jq .conclusion || true
+          echo "RESULTAT créer un statut :"; gh api "$R/statuses/$SHA" -f context=verification -f state=success --jq .state || true
