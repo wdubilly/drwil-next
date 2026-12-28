@@ -13,23 +13,24 @@ n'est fusionnée que si les preuves tiennent. Python suit juste après, pour vé
 l'IA agit avec le compte de l'humain, aucun réglage de GitHub ne peut les distinguer. Et le droit de pousser une branche donne aussi
 celui de fusionner : réduire les droits du jeton ne suffit pas.
 
-**Solution retenue : un second compte GitHub, réservé à l'IA**, plus deux réglages sur `main`.
+**Écarté par le demandeur le 2026-12-28 : un second compte GitHub pour l'IA.** L'IA garde donc le compte de l'humain.
 
-1. L'IA pousse et ouvre ses PR sous son identité, sans droit d'administration, donc sans pouvoir changer les règles.
-2. `CODEOWNERS` donne les fichiers à risque à l'humain, et `main` exige l'approbation du propriétaire. GitHub lit ce fichier sur
-   `main` : une PR ne peut pas s'en dispenser elle-même.
-3. La CI verte est obligatoire.
+**Piste proposée : la trace de l'application.** GitHub note l'application qui a ouvert une PR (`performed_via_github_app`). Relevé le
+2026-12-28 : les PR #4 et #5 portent `claude` ; les fusions ne portent rien. Sur drwil, 16 PR écrites avec Claude ont cette trace et 43 ne
+l'ont pas. Si les commentaires la portent aussi, un contrôle de CI peut exiger, pour un changement à risque, un commentaire d'accord écrit
+par l'humain, sans trace d'application, et citant le commit approuvé.
 
 | Changement | Qui fusionne | Ce qui l'impose |
 |---|---|---|
 | Ordinaire | L'IA, si la CI est verte ; l'accord a été donné au cadrage, dans le chat | GitHub, par la CI obligatoire |
-| À risque (règles, `.github/`, sécurité, droits, données, mise en production) | Personne sans l'approbation de l'humain sur GitHub | GitHub, par `CODEOWNERS` |
+| À risque (règles, `.github/`, sécurité, droits, données, mise en production) | L'IA ou l'humain, après le commentaire d'accord de l'humain | La CI obligatoire, si la piste tient |
 
-**Ce que cela ne couvre pas.** Si l'IA tourne sur un poste où l'humain est connecté à GitHub, elle peut se servir de son compte. Une
-session cloud de Claude Code agit aujourd'hui avec le compte du demandeur. Dans ces deux cas, le kit affiche « accord humain : non prouvé ».
+**Ce que cela ne couvre pas.** Une IA qui utilise sur un poste la connexion GitHub de l'humain ne laisse pas de trace : son commentaire
+passerait pour celui de l'humain. Là, le kit affiche « accord humain : non prouvé », et l'IA a pour consigne de ne pas fusionner un
+changement à risque. Il en va de même partout si la piste échoue.
 
-**À prouver avant de coder le reste (lot 0)**, car ce n'est que déduit de la documentation : l'humain peut approuver la PR de cette
-identité, elle ne le peut pas, et la fusion est refusée sans lui. Déroulé et résultats : `docs/essai-lot-0.md`.
+**À prouver avant de coder le reste (lot 0)** : un commentaire de l'IA porte la trace, un commentaire de l'humain ne la porte pas.
+Déroulé et résultats : `docs/essai-lot-0.md`.
 
 ## Ce que le noyau fait
 
@@ -38,10 +39,10 @@ identité, elle ne le peut pas, et la fusion est refusée sans lui. Déroulé et
 | `init` | Pose les fichiers sur une branche dédiée, montre avant d'écrire, ne remplace jamais un fichier du projet sans un oui |
 | `check` | Joue les contrôles rapides, au commit : types, lint, format, secrets |
 | `verify` | Joue tout, en CI ou à la main, et rend « prouvé », « échec » ou « non prouvé » pour chaque preuve |
-| `status` | Dit ce qui protège vraiment le projet : `main`, CI obligatoire, identité de l'IA |
+| `status` | Dit ce qui protège vraiment le projet : `main`, CI obligatoire, accord humain prouvé ou non |
 
 **Fichiers posés, une dizaine** (limite : 30) : la configuration du kit, la page de questions de cadrage, `AGENTS.md` et `CLAUDE.md`, le
-workflow de CI, `CODEOWNERS`, le modèle de PR, le hook de commit, `.gitattributes`. Le code du kit reste dans son paquet npm, à une
+workflow de CI, la liste des fichiers à risque, le modèle de PR, le hook de commit, `.gitattributes`. Le code du kit reste dans son paquet npm, à une
 version fixée : il n'est jamais copié dans le projet.
 
 **Le cadrage d'un changement vit dans la PR** : besoin, critères numérotés, ce qui est exclu, choix faits par défaut. Chaque critère est
@@ -63,7 +64,7 @@ un changement à risque.
 
 | N° | Critère | Preuve |
 |---|---|---|
-| C1 | Une PR à risque de l'IA ne se fusionne pas sans l'approbation de l'humain ; l'IA ne peut ni se l'accorder ni changer les règles | Essai réel sur GitHub |
+| C1 | Depuis une session cloud, une PR à risque ne se fusionne pas sans l'accord de l'humain, et l'IA ne peut pas se l'accorder ; ailleurs, l'accord est affiché « non prouvé » | Essai réel sur GitHub |
 | C2 | Une PR à la CI rouge, en cours ou absente ne se fusionne pas | Essai réel sur GitHub |
 | C3 | Un outil absent, un rapport vide ou un langage sans fiche donne « non prouvé », et `verify` échoue si cette preuve est exigée | Tests |
 | C4 | Une PR qui retire ou affaiblit un contrôle est jugée avec les règles de `main` | Tests, puis essai réel |
@@ -82,10 +83,10 @@ Chacun est une PR, petite et annulable. Les lots 1 à 3 touchent à la CI ou aux
 
 | Lot | Contenu | Critères |
 |---|---|---|
-| 0 | Identité de l'IA essayée sur un dépôt jetable | C1 |
+| 0 | Trace de l'application essayée sur une PR de ce dépôt | C1, en partie |
 | 1 | Squelette du paquet et CI de ce dépôt, rendue obligatoire sur `main` | C2 |
 | 2 | `check` et `verify`, fiche TypeScript | C3, C5, C7 |
-| 3 | Règles lues sur `main`, fichiers à risque, `status` | C4 |
+| 3 | Règles lues sur `main`, fichiers à risque, accord humain, `status` | C1, C4 |
 | 4 | `init` | C6, C8 |
 | 5 | Parcours réel en TypeScript | C9 |
 | 6 | Fiche Python et même parcours | C10 |
@@ -98,14 +99,13 @@ lot 4 puis avant chaque version ; installation depuis GitHub tant que le produit
 
 ## Quand s'arrêter
 
-- **Le lot 0 échoue** : on garde le compte de l'humain, l'accord est affiché « non prouvé », et le demandeur décide s'il continue ainsi.
+- **Le lot 0 échoue** : l'accord est affiché « non prouvé » partout, et l'humain fusionne lui-même les changements à risque. Le noyau continue.
 - **Trois échecs sur le même problème** : l'IA s'arrête et explique.
 - **Le parcours du lot 5 demande plus d'un geste humain** : on corrige avant d'ajouter Python.
 
 ## Décidé avec le demandeur le 2026-12-28
 
-1. **Identité de l'IA** : un second compte GitHub, simple à créer et à essayer. Une application GitHub (droits plus fins, jetons
-   courts, installation plus longue) reste possible plus tard.
+1. **Identité de l'IA** : pas de second compte GitHub ; la trace de l'application est à essayer à la place.
 2. **Changements ordinaires** : fusionnés par l'IA dès que la CI est verte. Vaut une fois le lot 0 réussi et la CI obligatoire (lot 1) ;
    d'ici là, l'humain donne son accord à chaque PR de code.
 3. **Pilote** : commencé après le lot 6, avant le full auto.
