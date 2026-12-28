@@ -99,6 +99,9 @@ Mesure : gestes humains par chantier, arrêts, et défauts découverts après co
 | 7. Second essai | Une idée très différente, par quelqu'un d'autre si possible | Il aboutit sans aide |
 | 8. Verdict | Comparer avec l'IA seule : un développeur y gagne-t-il ? | Le produit continue, change ou s'arrête |
 
+Étapes 1 et 2 validées le 2026-12-28 (`docs/preuves.md`, `docs/lecons-de-drwil.md`), étape 3 cadrée le même jour (`docs/noyau.md`) :
+TypeScript d'abord, puis Python. **Le pilote commence dès le noyau fini, avant les étapes 4 et 5** ; les numéros ne changent pas.
+
 Ce qui se révèle réutilisable au pilote remonte dans le noyau. Si le noyau tarde, le pilote commence avec ce qui marche.
 
 ## À trancher

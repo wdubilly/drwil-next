@@ -1,6 +1,6 @@
 # Étape 3 : cadrage du noyau
 
-**Proposition à valider.** Rien n'est codé. Règles N1 à N15 : `docs/lecons-de-drwil.md`. Outils : `docs/preuves.md`.
+**Validé par le demandeur le 2026-12-28.** Rien n'est codé. Règles N1 à N15 : `docs/lecons-de-drwil.md`. Outils : `docs/preuves.md`.
 
 ## But
 
@@ -13,7 +13,7 @@ n'est fusionnée que si les preuves tiennent. Python suit juste après, pour vé
 l'IA agit avec le compte de l'humain, aucun réglage de GitHub ne peut les distinguer. Et le droit de pousser une branche donne aussi
 celui de fusionner : réduire les droits du jeton ne suffit pas.
 
-**Solution proposée : une identité GitHub séparée pour l'IA**, plus deux réglages sur `main`.
+**Solution retenue : un second compte GitHub, réservé à l'IA**, plus deux réglages sur `main`.
 
 1. L'IA pousse et ouvre ses PR sous son identité, sans droit d'administration, donc sans pouvoir changer les règles.
 2. `CODEOWNERS` donne les fichiers à risque à l'humain, et `main` exige l'approbation du propriétaire. GitHub lit ce fichier sur
@@ -29,7 +29,7 @@ celui de fusionner : réduire les droits du jeton ne suffit pas.
 session cloud de Claude Code agit aujourd'hui avec le compte du demandeur. Dans ces deux cas, le kit affiche « accord humain : non prouvé ».
 
 **À prouver avant de coder le reste (lot 0)**, car ce n'est que déduit de la documentation : l'humain peut approuver la PR de cette
-identité, elle ne le peut pas, et la fusion est refusée sans lui.
+identité, elle ne le peut pas, et la fusion est refusée sans lui. Déroulé et résultats : `docs/essai-lot-0.md`.
 
 ## Ce que le noyau fait
 
@@ -102,10 +102,10 @@ lot 4 puis avant chaque version ; installation depuis GitHub tant que le produit
 - **Trois échecs sur le même problème** : l'IA s'arrête et explique.
 - **Le parcours du lot 5 demande plus d'un geste humain** : on corrige avant d'ajouter Python.
 
-## Questions au demandeur
+## Décidé avec le demandeur le 2026-12-28
 
-1. **Identité de l'IA** : un second compte GitHub, réservé à l'IA (proposé : simple à créer et à essayer), ou une application GitHub
-   (droits plus fins, jetons courts, mais plus longue à installer pour chaque utilisateur) ?
-2. **Fusion des changements ordinaires** : par l'IA dès que la CI est verte (proposé, c'est le but du full auto), ou par l'humain
-   pendant les premiers lots ?
-3. **Pilote** : le commencer après le lot 6, avant le full auto (proposé), ou le laisser à l'étape 6 ?
+1. **Identité de l'IA** : un second compte GitHub, simple à créer et à essayer. Une application GitHub (droits plus fins, jetons
+   courts, installation plus longue) reste possible plus tard.
+2. **Changements ordinaires** : fusionnés par l'IA dès que la CI est verte. Vaut une fois le lot 0 réussi et la CI obligatoire (lot 1) ;
+   d'ici là, l'humain donne son accord à chaque PR de code.
+3. **Pilote** : commencé après le lot 6, avant le full auto.
