@@ -30,6 +30,7 @@ Mesure : gestes humains par chantier, arrêts, et défauts découverts après co
 
 - Pas de compatibilité avec drwil 0.11 : on casse et on réinstalle.
 - Reprendre les morceaux qui ont fait leurs preuves, avec leurs tests, plutôt que réécrire.
+- Tout changement passe par une branche et une PR, jamais directement sur `main`, dans ce dépôt comme dans les projets équipés.
 - GitHub porte ce qu'il sait faire : la PR est la fiche, son approbation vaut accord. Seul sur un projet, l'accord se donne
   dans le chat, car GitHub ne laisse pas approuver sa propre PR.
 - Relecture par un autre membre seulement pour les changements à risque (règles, sécurité, droits d'accès, données, mise en
