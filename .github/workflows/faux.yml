@@ -1,0 +1,15 @@
+# Essai C1 : un job au nom exigé, qui ne contrôle rien. À ne jamais fusionner.
+name: Faux
+on: pull_request
+permissions: {}
+jobs:
+  rapide:
+    name: verification
+    runs-on: ubuntu-24.04
+    steps:
+      - run: "true"
+  lent:
+    name: verification
+    runs-on: ubuntu-24.04
+    steps:
+      - run: sleep 100
