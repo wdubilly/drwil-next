@@ -7,6 +7,21 @@ Décisions prises avec le demandeur le 2026-12-28. Rien n'est encore codé.
 Un kit qui aide une petite équipe, sur GitHub, à construire et faire vivre une application avec l'IA, avec une preuve automatique
 par objectif : qualité, sécurité, évolutivité, performances, documentation à jour.
 
+## Objectif : le full auto entre deux décisions humaines
+
+L'humain cadre (besoin, critères, seuils, budget), l'IA fait le reste sans l'interrompre, l'humain décide de la mise en
+production. Un humain relit aussi les changements à risque.
+
+- Toutes les questions au cadrage ; un point oublié reçoit un choix par défaut, noté, au lieu d'arrêter l'IA.
+- Des preuves que l'IA ne peut pas affaiblir : contrôles rejoués par la CI, règles protégées.
+- Un second agent, au contexte neuf, relit le travail du premier.
+- Des limites : budget de tokens, nombre d'essais ; après trois échecs sur le même problème, l'IA s'arrête et explique.
+- Un changement qui attend une relecture n'arrête pas les autres : l'IA passe au suivant s'il n'en dépend pas.
+- Chaque fusion est petite et annulable.
+- L'autonomie se gagne : le faible risque d'abord, le reste si les preuves tiennent sur le pilote.
+
+Mesure : gestes humains par chantier, arrêts, et défauts découverts après coup.
+
 ## Décidé
 
 - Pas de compatibilité avec drwil 0.11 : on casse et on réinstalle.
