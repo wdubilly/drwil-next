@@ -53,14 +53,14 @@ colonnes TypeScript et Python sont le contenu des deux premières fiches de tech
 Relevé le 2026-12-28 : les outils npm et PyPI ci-dessus existent et ont publié en 2026. gitleaks et k6, distribués autrement, n'ont pas
 été vérifiés, et aucun outil n'a été essayé ici.
 
-## Un point bloquant : la protection de `main`
+## La protection de `main`
 
-« La CI refuse » n'est vrai que si GitHub empêche de fusionner une PR rouge. Or ce dépôt est privé, sur un compte gratuit : le
-2026-12-28, l'API de GitHub y refuse les règles de branche (« Upgrade to GitHub Pro or make this repository public »). `main` n'y
-est donc pas protégée. Le pilote, privé lui aussi, aura le même problème.
+« La CI refuse » n'est vrai que si GitHub empêche de fusionner une PR rouge. Sur un dépôt privé d'un compte gratuit, GitHub refuse les
+règles de branche (constaté ici le 2026-12-28). Un projet non protégé affiche donc « `main` non protégée : non prouvé ».
 
-**Décidé par le demandeur le 2026-12-28 : ce dépôt passe en public**, ce qui rend la protection gratuite. Elle reste à poser une fois
-le changement fait. Un projet non protégé, lui, affiche « `main` non protégée : non prouvé ».
+**Ce dépôt est passé en public le 2026-12-28**, sur décision du demandeur. Règles actives sur `main`, relues par l'API : PR obligatoire,
+ni push forcé ni suppression, aucune exception. Il manque la CI verte obligatoire, à ajouter dès que la CI existe (étape 3) : d'ici là,
+une PR rouge peut encore être fusionnée.
 
 ## Reste à trancher
 
