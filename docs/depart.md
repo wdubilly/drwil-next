@@ -11,6 +11,21 @@ par objectif : qualité, sécurité, évolutivité, performances, documentation 
 tenir : installer, dire son idée, répondre au cadrage, puis laisser l'IA construire, prouver et livrer. Aucun projet tout prêt n'est
 livré : le kit branche les bons outils sur ce que le développeur construit.
 
+## Plus-value visée
+
+Déléguer la construction à l'IA et savoir, preuves à l'appui, ce qui est fiable et ce qui ne l'est pas. Coder vite, l'IA le
+fait déjà sans kit.
+
+- **Un développeur seul** : cadrer puis revenir au résultat, au lieu de surveiller l'agent ; les règles métier rejouées à chaque
+  changement ; lint, tests, sécurité et CI branchés selon la technologie ; les décisions gardées d'une session à l'autre.
+- **Une petite équipe** : la même exigence pour tous ; des relectures là où elles comptent ; une reprise facile par un collègue.
+- **Ce qui le distingue** : l'honnêteté des preuves. Un contrôle qui n'a pas tourné est « non prouvé », et l'IA ne peut pas
+  affaiblir ses propres contrôles.
+- **Rien à apporter** : un prototype jetable, un script, une équipe dont la CI et les règles sont déjà solides et suivies.
+
+C'est une promesse, pas un fait mesuré. Première mesure, dès le premier chantier : le temps passé à surveiller l'IA, avec et
+sans le kit.
+
 ## Objectif : le full auto entre deux décisions humaines
 
 L'humain cadre (besoin, critères, seuils, budget), l'IA fait le reste sans l'interrompre, l'humain décide de la mise en
@@ -67,17 +82,23 @@ Mesure : gestes humains par chantier, arrêts, et défauts découverts après co
 - un geste humain par chantier ordinaire ;
 - la gouvernance sous 15 % du coût total (environ la moitié sur la 0.11.4).
 
-## Ordre
+## Plan
 
-1. La liste des preuves ci-dessus, chacune avec l'outil reconnu qui la fournit.
-2. La revue des 346 contrats de drwil : repris, regroupé ou abandonné, avec la raison.
-3. Un premier noyau, capable de mener un vrai petit chantier.
-4. Le pilote : une application que le demandeur garde et fait évoluer, dans son propre dépôt privé ; ce qui s'y révèle
-   réutilisable remonte dans le noyau.
-5. Un second essai sur une idée très différente, par quelqu'un d'autre si possible.
-6. Le verdict : ce noyau remplace drwil, ou non.
+| Étape | Ce qu'on fait | C'est fini quand |
+|---|---|---|
+| 1. Liste des preuves | Pour chaque étape ci-dessus, la preuve et l'outil, en TypeScript et en Python | Le demandeur valide une page |
+| 2. Tri de l'ancien drwil | Ses contrats repris, regroupés ou abandonnés, avec la raison | Il valide les abandons sensibles, en une fois |
+| 3. Noyau | Installer, cadrer, contrôler, vérifier, CI GitHub | Un petit chantier va du besoin à la fusion, dans les deux langages |
+| 4. Full auto | Enchaînement, relecture par un second agent, budget, arrêts | Trois petits chantiers de suite sans interruption |
+| 5. Tableau de preuves | Une page générée par la CI : prouvé, non prouvé, coût, gestes humains | L'état du projet se comprend sans rien demander |
+| 6. Pilote | Une application que le demandeur garde et fait évoluer, dans son propre dépôt privé | Il s'en sert pour de vrai |
+| 7. Second essai | Une idée très différente, par quelqu'un d'autre si possible | Il aboutit sans aide |
+| 8. Verdict | Comparer avec drwil 0.11 | Ce noyau le remplace, ou s'arrête |
+
+Ce qui se révèle réutilisable au pilote remonte dans le noyau. Si le noyau tarde, le pilote commence avec ce qui marche.
 
 ## À trancher
 
 - Le seuil de couverture du reste du code (80 % proposé) et l'outil de tests de mutation.
 - La limite de temps avant le verdict.
+- Le budget de tokens d'un chantier.
