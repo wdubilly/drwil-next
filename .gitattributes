@@ -1,0 +1,2 @@
+# Même contenu sous Windows, macOS et Linux : une fin de ligne réécrite ferait croire à un fichier modifié.
+* text=auto eol=lf
