@@ -1,5 +1,5 @@
 import type { Fiche } from "../fiche.js";
-import { commun } from "./commun.js";
+import { REGLES_COMMUNES, commun } from "./commun.js";
 
 export const typescript: Fiche = {
   id: "typescript",
@@ -26,5 +26,23 @@ export const typescript: Fiche = {
       `--coverage.reportsDirectory=${dossier}/couverture`,
     ],
   }),
+  estTest: (chemin) => /\.(?:test|spec)\.[cm]?[jt]sx?$/.test(chemin),
+  regles: [
+    ...REGLES_COMMUNES,
+    "**/package.json",
+    "**/package-lock.json",
+    "**/.npmrc",
+    "**/tsconfig*.json",
+    "**/eslint.config.*",
+    "**/.prettierrc*",
+    "**/prettier.config.*",
+    "**/.prettierignore",
+    "**/vitest.config.*",
+    "**/vitest.workspace.*",
+    "**/vite.config.*",
+    "**/.dependency-cruiser.*",
+  ],
+  derogations:
+    /@ts-(?:ignore|expect-error|nocheck)|eslint-disable|prettier-ignore|(?:v8|c8|istanbul) ignore|nosemgrep|gitleaks:allow/,
   estCode: (chemin) => /\.[cm]?[jt]sx?$/.test(chemin) && !/\.d\.[cm]?ts$|\.(test|spec)\.[cm]?[jt]sx?$/.test(chemin),
 };

@@ -16,6 +16,7 @@ En cours de construction : pas encore d'installation automatique. Le projet déc
   "critiques": ["src/metier/**"],
   "seuil": 80,
   "exclusions": [{ "chemin": "src/genere/**", "raison": "code généré" }],
+  "risques": ["src/droits/**"],
   "dispenses": { "performances": "aucun budget chiffré pour l'instant" }
 }
 ```
@@ -33,6 +34,17 @@ description de la PR, ou dans un fichier donné par `--cadrage` :
 ```
 
 Un critère est prouvé quand un test réussi porte son identifiant dans son nom (`EQUIPE-1`, ou `test_equipe_1` en Python).
+
+Un identifiant déjà cité par un test avant ce changement est refusé : son succès ne prouverait rien de neuf.
+
+`drwil-next status` lit sur GitHub ce qui protège vraiment la branche principale.
+
+### Changements à risque
+
+`drwil-next garde` tourne en CI depuis la branche principale (`.github/workflows/garde.yml`). Elle refuse une PR qui touche à la CI, à
+`preuves.json`, au réglage d'un outil, à un fichier listé dans `risques`, ou qui désactive un contrôle dans le code. Pour l'accepter, un
+humain écrit lui-même sur la PR le commentaire qu'elle demande : `accord` suivi du début du dernier commit. Un nouveau commit demande un
+nouvel accord.
 
 ## Développer
 

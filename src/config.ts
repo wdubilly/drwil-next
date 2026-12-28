@@ -17,13 +17,15 @@ export interface Config {
   /** Seuil de couverture du reste du code, en pourcentage. */
   readonly seuil: number;
   readonly exclusions: readonly Exclusion[];
+  /** Fichiers à risque propres au projet : droits d'accès, données, mise en production… */
+  readonly risques: readonly string[];
   /** Preuves non exigées, avec leur raison. Elles restent affichées « non prouvé ». */
   readonly dispenses: Readonly<Record<string, string>>;
 }
 
 export class ErreurConfig extends Error {}
 
-const CLES = ["technologie", "sources", "critiques", "seuil", "exclusions", "dispenses"];
+const CLES = ["technologie", "sources", "critiques", "seuil", "exclusions", "risques", "dispenses"];
 
 const estObjet = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const estTexte = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
@@ -40,7 +42,7 @@ export function validerConfig(v: unknown): Config {
   exiger(estObjet(v), "un objet est attendu");
   const inconnues = Object.keys(v).filter((cle) => !CLES.includes(cle));
   exiger(inconnues.length === 0, `clé inconnue : ${inconnues.join(", ")}`);
-  const { technologie, sources, critiques, seuil, exclusions = [], dispenses = {} } = v;
+  const { technologie, sources, critiques, seuil, exclusions = [], risques = [], dispenses = {} } = v;
   exiger(estTexte(technologie), "« technologie » est un texte");
   exiger(estListe(sources) && sources.length > 0, "« sources » est une liste de dossiers, non vide");
   exiger(
@@ -52,6 +54,7 @@ export function validerConfig(v: unknown): Config {
     Array.isArray(exclusions) && exclusions.every(estExclusion),
     "chaque exclusion a un « chemin » et une « raison », rien d'autre",
   );
+  exiger(estListe(risques), "« risques » est une liste de motifs");
   exiger(estObjet(dispenses), "« dispenses » associe une preuve à sa raison");
   const raisons: Record<string, string> = {};
   for (const [id, raison] of Object.entries(dispenses)) {
@@ -62,7 +65,7 @@ export function validerConfig(v: unknown): Config {
     exiger(estTexte(raison), `la dispense de « ${id} » n'a pas de raison`);
     raisons[id] = raison;
   }
-  return { technologie, sources, critiques, seuil, exclusions, dispenses: raisons };
+  return { technologie, sources, critiques, seuil, exclusions, risques, dispenses: raisons };
 }
 
 export function lireConfig(racine: string): Config {

@@ -1,7 +1,7 @@
 import { rmSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "vitest";
-import { fichiers, lignesModifiees, lireDiff, modifie } from "../src/git.js";
+import { chercherDansBase, fichiers, lignesModifiees, lireDiff, modifie } from "../src/git.js";
 import { depot, dossier, ecrire, git } from "./outils.js";
 
 test("lignes modifiées : commitées, en cours et nouvelles, noms accentués ou à espace compris", () => {
@@ -56,6 +56,7 @@ test("base inconnue ou absence de dépôt : null, jamais « rien de modifié »"
   expect(lignesModifiees(depot({ a: "" }), "origin/inconnue")).toBeNull();
   const sansDepot = dossier();
   expect(lignesModifiees(sansDepot, "main")).toBeNull();
+  expect(chercherDansBase(sansDepot, "main", "a")).toBeNull();
   expect(fichiers(sansDepot, [])).toBeNull();
   expect(modifie(sansDepot)).toBe(true);
 });
@@ -73,4 +74,10 @@ test("sans retour à la ligne final, le fichier suivant du diff est bien lu", ()
       ["b.x", new Set([1])],
     ]),
   );
+});
+
+test("un motif illisible n'est pas pris pour « rien trouvé »", () => {
+  const racine = depot({ a: "EQUIPE-1" });
+  expect(chercherDansBase(racine, "main", "EQUIPE-2")).toEqual([]);
+  expect(chercherDansBase(racine, "main", "(")).toBeNull();
 });

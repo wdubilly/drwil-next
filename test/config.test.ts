@@ -4,13 +4,14 @@ import { CONFIG, dossier } from "./outils.js";
 
 test("une configuration minimale est complétée", () => {
   const racine = dossier({ "preuves.json": JSON.stringify(CONFIG) });
-  expect(lireConfig(racine)).toEqual({ ...CONFIG, exclusions: [], dispenses: {} });
+  expect(lireConfig(racine)).toEqual({ ...CONFIG, exclusions: [], risques: [], dispenses: {} });
 });
 
 test("exclusions et dispenses sont gardées avec leur raison", () => {
   const complete = {
     ...CONFIG,
     exclusions: [{ chemin: "src/gen/**", raison: "généré" }],
+    risques: ["src/droits/**"],
     dispenses: { performances: "pas encore d'écran" },
   };
   expect(validerConfig(complete)).toEqual(complete);
@@ -32,6 +33,7 @@ test.each([
   [{ ...CONFIG, exclusions: [{ chemin: "a", raison: "" }] }, "chaque exclusion"],
   [{ ...CONFIG, exclusions: [{ chemin: "", raison: "r" }] }, "chaque exclusion"],
   [{ ...CONFIG, exclusions: [{ chemin: "a", raison: "r", lignes: 1 }] }, "chaque exclusion"],
+  [{ ...CONFIG, risques: "src" }, "« risques »"],
   [{ ...CONFIG, dispenses: [] }, "« dispenses »"],
   [{ ...CONFIG, dispenses: { inconnue: "r" } }, "preuve inconnue : inconnue"],
   [{ ...CONFIG, dispenses: { lint: "" } }, "« lint » n'a pas de raison"],

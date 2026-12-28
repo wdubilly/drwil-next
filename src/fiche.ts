@@ -33,4 +33,9 @@ export interface Fiche {
   readonly tests?: (rapports: Rapports) => Commande;
   /** Vrai si ce fichier est du code à couvrir (ni test, ni déclaration). */
   readonly estCode: (chemin: string) => boolean;
+  readonly estTest: (chemin: string) => boolean;
+  /** Motifs des fichiers qui règlent les outils ou choisissent leur version : les changer est à risque. */
+  readonly regles: readonly string[];
+  /** Commentaires qui désactivent un contrôle dans le code : en ajouter un est à risque. */
+  readonly derogations: RegExp;
 }

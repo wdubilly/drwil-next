@@ -13,3 +13,6 @@ export const commun: Fiche["commandes"] = {
     codesDefaut: [1],
   }),
 };
+
+/** Fichiers qui font taire ces outils. */
+export const REGLES_COMMUNES = ["**/.gitleaks*", "**/.semgrepignore"];

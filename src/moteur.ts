@@ -3,12 +3,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Config } from "./config.js";
 import { jugerCouverture, jugerDiff, sansExclus } from "./couverture.js";
-import { jugerCriteres, lireCadrage } from "./criteres.js";
+import { cite, jugerCriteres, lireCadrage, motifDe } from "./criteres.js";
 import { type Cadre, type Issue, executer } from "./execution.js";
 import type { Demande, Fiche } from "./fiche.js";
-import { fichiers, lignesModifiees } from "./git.js";
+import { chercherDansBase, fichiers, lignesModifiees } from "./git.js";
 import { type CasDeTest, lireJunit } from "./junit.js";
 import { type Mesure, lireLcov } from "./lcov.js";
+import { jugerLiens } from "./liens.js";
 import { type Constat, type IdPreuve, PREUVES, type Resultat, echec, nonProuve, prouve } from "./modele.js";
 
 export interface Projet {
@@ -103,12 +104,30 @@ function mesurer(projet: Projet): Mesures {
   }
 }
 
+function jugerCadrage({ racine, fiche }: Projet, { cadrage, base }: Contexte, cas: CasDeTest[] | null): Constat {
+  if ("absent" in cadrage) return cadrage.absent;
+  const lu = lireCadrage(cadrage.texte);
+  const ids = lu.criteres.filter((c) => !c.humain).map((c) => c.id);
+  if (!fiche || !cas || ids.length === 0) return jugerCriteres(lu, cas);
+  const avant = chercherDansBase(racine, base, ids.map(motifDe).join("|"));
+  if (!avant) return nonProuve(`base de comparaison introuvable : ${base} (option --base)`);
+  const anciens = avant.filter(({ fichier }) => fiche.estTest(fichier));
+  return jugerCriteres(lu, cas, new Set(ids.filter((id) => anciens.some(({ texte }) => cite(id, texte)))));
+}
+
+function jugerDocumentation(racine: string): Constat {
+  const tous = fichiers(racine, []);
+  return tous ? jugerLiens(racine, tous) : nonProuve("git ne répond pas");
+}
+
 function jugerMesures(projet: Projet, contexte: Contexte): Map<string, Constat> {
   const { racine, config } = projet;
   const { tests, cas, couverture } = mesurer(projet);
-  const constats = new Map([["tests", tests]]);
-  const { cadrage } = contexte;
-  constats.set("criteres", "absent" in cadrage ? cadrage.absent : jugerCriteres(lireCadrage(cadrage.texte), cas));
+  const constats = new Map([
+    ["tests", tests],
+    ["criteres", jugerCadrage(projet, contexte, cas)],
+    ["documentation", jugerDocumentation(racine)],
+  ]);
 
   const suivis = fichiers(racine, config.sources);
   if (!couverture || !suivis) {
