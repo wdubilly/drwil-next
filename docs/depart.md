@@ -34,6 +34,9 @@ Mesure : gestes humains par chantier, arrêts, et défauts découverts après co
   dans le chat, car GitHub ne laisse pas approuver sa propre PR.
 - Relecture par un autre membre seulement pour les changements à risque (règles, sécurité, droits d'accès, données, mise en
   production), reconnus aux fichiers touchés, jamais à la déclaration de l'agent.
+- TypeScript et Python pris en charge dès la première version. Le noyau ne connaît aucun langage : une fiche par technologie
+  dit quel outil fournit chaque preuve. Un langage sans fiche est dit « non prouvé », jamais vert.
+- Trois livrables : le noyau, avec une page de questions de cadrage ; le mode full auto ; le tableau de preuves généré par la CI.
 - GitLab, recette par une équipe séparée et autres outils d'IA : des modules, plus tard.
 - Couvrir toutes les étapes : avant d'abandonner un mécanisme de drwil, dire quelle étape il couvrait et par quoi elle l'est.
 - Ce dépôt n'est pas gouverné par drwil : une CI simple et des tests, jusqu'à ce qu'il se contrôle lui-même.
