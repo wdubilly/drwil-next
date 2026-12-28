@@ -15,22 +15,18 @@ celui de fusionner : réduire les droits du jeton ne suffit pas.
 
 **Écarté par le demandeur le 2026-12-28 : un second compte GitHub pour l'IA.** L'IA garde donc le compte de l'humain.
 
-**Piste proposée : la trace de l'application.** GitHub note l'application qui a ouvert une PR (`performed_via_github_app`). Relevé le
-2026-12-28 : les PR #4 et #5 portent `claude` ; les fusions ne portent rien. Sur drwil, 16 PR écrites avec Claude ont cette trace et 43 ne
-l'ont pas. Si les commentaires la portent aussi, un contrôle de CI peut exiger, pour un changement à risque, un commentaire d'accord écrit
-par l'humain, sans trace d'application, et citant le commit approuvé.
+**Solution retenue : la trace de l'application**, essayée le 2026-12-28 (lot 0, `docs/essai-lot-0.md`). GitHub note l'application qui a
+écrit un commentaire (`performed_via_github_app`) : `claude` pour l'IA en session cloud, rien pour l'humain. Pour un changement à
+risque, la CI exige donc un commentaire d'accord sans trace d'application, jamais modifié, et citant le dernier commit de la PR.
 
 | Changement | Qui fusionne | Ce qui l'impose |
 |---|---|---|
 | Ordinaire | L'IA, si la CI est verte ; l'accord a été donné au cadrage, dans le chat | GitHub, par la CI obligatoire |
-| À risque (règles, `.github/`, sécurité, droits, données, mise en production) | L'IA ou l'humain, après le commentaire d'accord de l'humain | La CI obligatoire, si la piste tient |
+| À risque (règles, `.github/`, sécurité, droits, données, mise en production) | L'IA ou l'humain, après le commentaire d'accord de l'humain | La CI obligatoire, par le contrôle de l'accord |
 
 **Ce que cela ne couvre pas.** Une IA qui utilise sur un poste la connexion GitHub de l'humain ne laisse pas de trace : son commentaire
 passerait pour celui de l'humain. Là, le kit affiche « accord humain : non prouvé », et l'IA a pour consigne de ne pas fusionner un
-changement à risque. Il en va de même partout si la piste échoue.
-
-**À prouver avant de coder le reste (lot 0)** : un commentaire de l'IA porte la trace, un commentaire de l'humain ne la porte pas.
-Déroulé et résultats : `docs/essai-lot-0.md`.
+changement à risque.
 
 ## Ce que le noyau fait
 
@@ -83,7 +79,7 @@ Chacun est une PR, petite et annulable. Les lots 1 à 3 touchent à la CI ou aux
 
 | Lot | Contenu | Critères |
 |---|---|---|
-| 0 | Trace de l'application essayée sur une PR de ce dépôt | C1, en partie |
+| 0 | Trace de l'application essayée sur une PR de ce dépôt : **réussi** | C1, en partie |
 | 1 | Squelette du paquet et CI de ce dépôt, rendue obligatoire sur `main` | C2 |
 | 2 | `check` et `verify`, fiche TypeScript | C3, C5, C7 |
 | 3 | Règles lues sur `main`, fichiers à risque, accord humain, `status` | C1, C4 |
@@ -99,13 +95,13 @@ lot 4 puis avant chaque version ; installation depuis GitHub tant que le produit
 
 ## Quand s'arrêter
 
-- **Le lot 0 échoue** : l'accord est affiché « non prouvé » partout, et l'humain fusionne lui-même les changements à risque. Le noyau continue.
+- **Le contrôle de l'accord se révèle contournable au lot 3** : l'accord est affiché « non prouvé » partout, et l'humain fusionne lui-même les changements à risque. Le noyau continue.
 - **Trois échecs sur le même problème** : l'IA s'arrête et explique.
 - **Le parcours du lot 5 demande plus d'un geste humain** : on corrige avant d'ajouter Python.
 
 ## Décidé avec le demandeur le 2026-12-28
 
-1. **Identité de l'IA** : pas de second compte GitHub ; la trace de l'application est à essayer à la place.
-2. **Changements ordinaires** : fusionnés par l'IA dès que la CI est verte. Vaut une fois le lot 0 réussi et la CI obligatoire (lot 1) ;
+1. **Identité de l'IA** : pas de second compte GitHub ; la trace de l'application la remplace.
+2. **Changements ordinaires** : fusionnés par l'IA dès que la CI est verte. Vaut une fois la CI obligatoire (lot 1) ;
    d'ici là, l'humain donne son accord à chaque PR de code.
 3. **Pilote** : commencé après le lot 6, avant le full auto.
