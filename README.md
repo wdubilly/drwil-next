@@ -5,6 +5,35 @@ Construire et faire vivre une application avec l'IA, en sachant, preuves à l'ap
 Nouveau produit, inspiré de [drwil](https://github.com/wdubilly/drwil), dont il reprend les leçons et les protections éprouvées,
 sans compatibilité ni retour dans l'ancien dépôt. Commencer par `docs/depart.md` ; le noyau en cours est décrit dans `docs/noyau.md`.
 
+## Utiliser
+
+En cours de construction : pas encore d'installation automatique. Le projet déclare ses réglages dans `preuves.json` :
+
+```json
+{
+  "technologie": "typescript",
+  "sources": ["src"],
+  "critiques": ["src/metier/**"],
+  "seuil": 80,
+  "exclusions": [{ "chemin": "src/genere/**", "raison": "code généré" }],
+  "dispenses": { "performances": "aucun budget chiffré pour l'instant" }
+}
+```
+
+- `critiques` : règles métier et sécurité, couvertes à 100 %, branches comprises. `seuil` vaut pour le reste.
+- `dispenses` : preuves non exigées, chacune avec sa raison. Elles restent affichées « non prouvé », et ne couvrent jamais un échec.
+
+`drwil-next check` joue les contrôles rapides, `drwil-next verify` toutes les preuves. Les critères d'acceptation se lisent dans la
+description de la PR, ou dans un fichier donné par `--cadrage` :
+
+```md
+## Critères
+- EQUIPE-1 : créer une équipe
+- EQUIPE-2 : l'écran est agréable [jugement humain]
+```
+
+Un critère est prouvé quand un test réussi porte son identifiant dans son nom (`EQUIPE-1`, ou `test_equipe_1` en Python).
+
 ## Développer
 
 Il faut Node 22.13 ou plus récent, et [gitleaks](https://github.com/gitleaks/gitleaks) pour le contrôle des secrets.

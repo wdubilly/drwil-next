@@ -81,8 +81,8 @@ Chacun est une PR, petite et annulable. Les lots 1 à 3 touchent à la CI ou aux
 |---|---|---|
 | 0 | Trace de l'application essayée sur une PR de ce dépôt : **réussi** | C1, en partie |
 | 1 | Squelette du paquet et CI de ce dépôt, rendue obligatoire sur `main` : **réussi** (`docs/essai-lot-1.md`) | C2 |
-| 2 | `check` et `verify`, fiche TypeScript | C3, C5, C7 |
-| 3 | Règles lues sur `main`, fichiers à risque, accord humain, `status` | C1, C4 |
+| 2 | `check` et `verify`, fiche TypeScript : **fait** | C3, C5, C7 |
+| 3 | Règles lues sur `main`, fichiers à risque, accord humain, `status`, références de la documentation | C1, C4 |
 | 4 | `init` | C6, C8 |
 | 5 | Parcours réel en TypeScript | C9 |
 | 6 | Fiche Python et même parcours | C10 |
@@ -93,6 +93,22 @@ tests. Le rejeu avec les règles de la branche principale sert de modèle, pas d
 **Choix par défaut** : noyau en TypeScript, sans dépendance à l'exécution ; tests avec Vitest ; TypeScript 6 tant que
 typescript-eslint refuse la version 7 ; Linux à chaque PR, Windows et macOS au
 lot 4 puis avant chaque version ; installation depuis GitHub tant que le produit n'a pas son vrai nom.
+
+## Ce que le lot 2 a appris
+
+Essai du 2026-12-28 : `check` et `verify` lancés avec les vrais outils sur une copie de ce dépôt.
+
+- **Un outil manquant était remplacé par celui de la machine**, d'une autre version. Un outil du projet vient désormais du projet, ou la
+  preuve est « non prouvé ».
+- **Un outil en panne était dit « échec »** alors qu'il n'avait rien jugé. Il est « non prouvé », et bloque de la même façon.
+- **Semgrep n'a pas pu être essayé** : il télécharge ses règles, et le réseau de la session le lui refuse. À essayer au lot 5.
+
+Restes connus, pour la suite :
+
+- Un critère peut reprendre l'identifiant d'un ancien critère, dont le test réussit déjà. À fermer au lot 3, en comparant avec `main`.
+- La baisse du `seuil` et l'ajout d'une dispense ou d'une exclusion ne sont pas encore retenus : lot 3, règles lues sur `main`.
+- La preuve « Documentation » n'a pas encore de contrôle : « non prouvé » jusqu'au lot 3.
+- Ce dépôt n'utilise pas encore son propre `verify` en CI.
 
 ## Quand s'arrêter
 
