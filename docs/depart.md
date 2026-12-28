@@ -18,6 +18,8 @@ par objectif : qualité, sécurité, évolutivité, performances, documentation 
 - GitLab, recette par une équipe séparée et autres outils d'IA : des modules, plus tard.
 - Couvrir toutes les étapes : avant d'abandonner un mécanisme de drwil, dire quelle étape il couvrait et par quoi elle l'est.
 - Ce dépôt n'est pas gouverné par drwil : une CI simple et des tests, jusqu'à ce qu'il se contrôle lui-même.
+- Tests unitaires et couverture (format lcov) gardés : 100 %, branches comprises, sur les règles métier et la sécurité, droits
+  d'accès compris ; ailleurs, un seuil plus bas qui ne baisse jamais, et le code modifié couvert.
 - Aucun nouveau mécanisme sans défaut constaté ; aucun contrat pour un simple texte.
 
 ## Étapes et preuves à couvrir
@@ -53,5 +55,5 @@ par objectif : qualité, sécurité, évolutivité, performances, documentation 
 
 ## À trancher
 
-- La couverture exigée : 100 % partout comme aujourd'hui, ou un seuil plus bas et 100 % sur les règles métier et la sécurité ?
+- Le seuil de couverture du reste du code (80 % proposé) et l'outil de tests de mutation.
 - La limite de temps avant le verdict.
