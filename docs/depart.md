@@ -43,8 +43,11 @@ Mesure : gestes humains par chantier, arrêts, et défauts découverts après co
 
 ## Décidé
 
-- Pas de compatibilité avec drwil 0.11 : on casse et on réinstalle.
-- Reprendre les morceaux qui ont fait leurs preuves, avec leurs tests, plutôt que réécrire.
+- Un nouveau produit, inspiré de drwil, pas sa prochaine version : on part des besoins du développeur, puis on prend dans drwil ce
+  qui l'aide. Aucune compatibilité, aucun retour dans l'ancien dépôt ; drwil est gelé après la 0.11.4, corrections graves exceptées.
+- `drwil-next` est un nom de travail ; le vrai nom se choisit avant le second essai.
+- Reprendre les morceaux qui ont fait leurs preuves, avec leurs tests, plutôt que réécrire. Partir des défauts réellement
+  rencontrés, notés dans le journal de drwil : une protection née d'un incident est reprise, une règle « au cas où » doit convaincre.
 - Tout changement passe par une branche et une PR, jamais directement sur `main`, dans ce dépôt comme dans les projets équipés.
 - GitHub porte ce qu'il sait faire : la PR est la fiche, son approbation vaut accord. Seul sur un projet, l'accord se donne
   dans le chat, car GitHub ne laisse pas approuver sa propre PR.
@@ -86,14 +89,14 @@ Mesure : gestes humains par chantier, arrêts, et défauts découverts après co
 
 | Étape | Ce qu'on fait | C'est fini quand |
 |---|---|---|
-| 1. Liste des preuves | Pour chaque étape ci-dessus, la preuve et l'outil, en TypeScript et en Python | Le demandeur valide une page |
-| 2. Tri de l'ancien drwil | Ses contrats repris, regroupés ou abandonnés, avec la raison | Il valide les abandons sensibles, en une fois |
+| 1. Liste des preuves | Pour chaque étape ci-dessus, la preuve et l'outil, en TypeScript et en Python | Une page, prête à valider avec l'étape 2 |
+| 2. Leçons de drwil | Les défauts réellement rencontrés, et la protection à reprendre pour chacun | Il valide les étapes 1 et 2 en une fois |
 | 3. Noyau | Installer, cadrer, contrôler, vérifier, CI GitHub | Un petit chantier va du besoin à la fusion, dans les deux langages |
 | 4. Full auto | Enchaînement, relecture par un second agent, budget, arrêts | Trois petits chantiers de suite sans interruption |
 | 5. Tableau de preuves | Une page générée par la CI : prouvé, non prouvé, coût, gestes humains | L'état du projet se comprend sans rien demander |
 | 6. Pilote | Une application que le demandeur garde et fait évoluer, dans son propre dépôt privé | Il s'en sert pour de vrai |
 | 7. Second essai | Une idée très différente, par quelqu'un d'autre si possible | Il aboutit sans aide |
-| 8. Verdict | Comparer avec drwil 0.11 | Ce noyau le remplace, ou s'arrête |
+| 8. Verdict | Comparer avec l'IA seule : un développeur y gagne-t-il ? | Le produit continue, change ou s'arrête |
 
 Ce qui se révèle réutilisable au pilote remonte dans le noyau. Si le noyau tarde, le pilote commence avec ce qui marche.
 
