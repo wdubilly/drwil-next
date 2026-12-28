@@ -7,6 +7,10 @@ Décisions prises avec le demandeur le 2026-12-28. Rien n'est encore codé.
 Un kit qui aide une petite équipe, sur GitHub, à construire et faire vivre une application avec l'IA, avec une preuve automatique
 par objectif : qualité, sécurité, évolutivité, performances, documentation à jour.
 
+**Un développeur installe drwil pour son idée d'application à lui**, quelle qu'elle soit (demandeur, 2026-12-28). Le parcours à
+tenir : installer, dire son idée, répondre au cadrage, puis laisser l'IA construire, prouver et livrer. Aucun projet tout prêt n'est
+livré : le kit branche les bons outils sur ce que le développeur construit.
+
 ## Objectif : le full auto entre deux décisions humaines
 
 L'humain cadre (besoin, critères, seuils, budget), l'IA fait le reste sans l'interrompre, l'humain décide de la mise en
@@ -64,8 +68,9 @@ Mesure : gestes humains par chantier, arrêts, et défauts découverts après co
 1. La liste des preuves ci-dessus, chacune avec l'outil reconnu qui la fournit.
 2. La revue des 346 contrats de drwil : repris, regroupé ou abandonné, avec la raison.
 3. Un premier noyau, capable de mener un vrai petit chantier.
-4. Un modèle d'application web TypeScript : comptes, droits, base de données, preuves déjà branchées.
-5. Le pilote : une application que le demandeur garde et fait évoluer, dans son propre dépôt privé.
+4. Le pilote : une application que le demandeur garde et fait évoluer, dans son propre dépôt privé ; ce qui s'y révèle
+   réutilisable remonte dans le noyau.
+5. Un second essai sur une idée très différente, par quelqu'un d'autre si possible.
 6. Le verdict : ce noyau remplace drwil, ou non.
 
 ## À trancher
