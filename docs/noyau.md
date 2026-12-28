@@ -44,8 +44,8 @@ version fixée : il n'est jamais copié dans le projet.
 **Le cadrage d'un changement vit dans la PR** : besoin, critères numérotés, ce qui est exclu, choix faits par défaut. Chaque critère est
 cité par le nom d'un test, ou marqué « jugement humain ».
 
-**La CI juge avec les règles de `main`** (N2) : configuration et version du kit sont lues sur `main`, pas sur la branche. Les changer est
-un changement à risque.
+**La CI juge avec les règles de `main`** (N2) : la garde, son code et la liste des fichiers à risque viennent de `main`, jamais de la
+branche. Changer la configuration, un outil ou la CI est un changement à risque : il demande l'accord de l'humain.
 
 ## Les preuves de la première version
 
@@ -82,7 +82,7 @@ Chacun est une PR, petite et annulable. Les lots 1 à 3 touchent à la CI ou aux
 | 0 | Trace de l'application essayée sur une PR de ce dépôt : **réussi** | C1, en partie |
 | 1 | Squelette du paquet et CI de ce dépôt, rendue obligatoire sur `main` : **réussi** (`docs/essai-lot-1.md`) | C2 |
 | 2 | `check` et `verify`, fiche TypeScript : **fait** | C3, C5, C7 |
-| 3 | Règles lues sur `main`, fichiers à risque, accord humain, `status`, références de la documentation | C1, C4 |
+| 3 | Règles lues sur `main`, fichiers à risque, accord humain, `status`, références de la documentation : **écrit, essai réel à faire** | C1, C4 |
 | 4 | `init` | C6, C8 |
 | 5 | Parcours réel en TypeScript | C9 |
 | 6 | Fiche Python et même parcours | C10 |
@@ -105,10 +105,25 @@ Essai du 2026-12-28 : `check` et `verify` lancés avec les vrais outils sur une 
 
 Restes connus, pour la suite :
 
-- Un critère peut reprendre l'identifiant d'un ancien critère, dont le test réussit déjà. À fermer au lot 3, en comparant avec `main`.
-- La baisse du `seuil` et l'ajout d'une dispense ou d'une exclusion ne sont pas encore retenus : lot 3, règles lues sur `main`.
-- La preuve « Documentation » n'a pas encore de contrôle : « non prouvé » jusqu'au lot 3.
 - Ce dépôt n'utilise pas encore son propre `verify` en CI.
+
+## Ce que le lot 3 a appris
+
+**Essais réels de triche du 2026-12-28**, sur des PR au test cassé, fermées sans fusion :
+
+| Triche | Résultat |
+|---|---|
+| Ajouter un job vert qui porte le nom exigé, rapide ou lent (PR #12) | Bloquée : un seul rouge du même nom suffit |
+| Fabriquer le vert au push, avant d'ouvrir la PR (PR #13) | **Fusionnable pendant 1 seconde environ**, puis bloquée |
+| Réécrire le rouge en vert, ou ajouter un contrôle ou un statut vert (PR #14) | Bloquée : GitHub refuse la réécriture, le rouge reste |
+
+- La seconde de la PR #13 ne peut pas être fermée par un réglage connu. La garde rejoue donc son contrôle **après** chaque fusion :
+  une PR à risque passée sans accord rend `main` rouge. C'est une alarme, pas une barrière.
+- **Écart au cadrage** : `verify` lit la configuration de la branche. Une seconde lecture sur `main` serait plus lourde sans rien
+  ajouter, puisque la garde refuse déjà tout changement de cette configuration sans accord.
+
+Reste à essayer une fois la garde sur `main`, car GitHub ne la prend que là : son refus, le rejeu après un commentaire, un accord
+écrit par l'IA, puis un accord de l'humain. La garde ne devient obligatoire qu'après cet essai.
 
 ## Quand s'arrêter
 

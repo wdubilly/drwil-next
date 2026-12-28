@@ -1,0 +1,60 @@
+name: Garde
+# Relie chaque passage à sa PR et à son commit : le job « relancer » le retrouve par ce titre.
+run-name: ${{ github.event_name == 'pull_request_target' && format('Garde PR {0} {1}', github.event.pull_request.number, github.event.pull_request.head.sha) || format('Garde {0}', github.event_name) }}
+
+on:
+  # Avec cet événement, GitHub prend ce fichier sur la branche principale : une PR ne peut pas changer son propre juge.
+  # « edited » : une PR peut changer de branche cible sans nouveau commit.
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+  # Filet : dit après coup si une PR à risque est passée sans accord.
+  push:
+    branches: [main]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  # Nom exigé par la protection de `main`. Ne jamais extraire ni exécuter ici le code de la PR : ce job peut écrire.
+  garde:
+    name: garde
+    if: ${{ github.event_name != 'issue_comment' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: node dist/bin.js garde
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  # Un commentaire ne relance pas les contrôles d'une PR : ce job rejoue la garde, qui seule juge l'accord.
+  relancer:
+    if: ${{ github.event_name == 'issue_comment' && github.event.issue.pull_request && startsWith(github.event.comment.body, 'accord ') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      pull-requests: read
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: repos/${{ github.repository }}
+          PR: ${{ github.event.issue.number }}
+        run: |
+          commit=$(gh api "$DEPOT/pulls/$PR" --jq .head.sha)
+          passages=$(TITRE="Garde PR $PR $commit" gh api "$DEPOT/actions/workflows/garde.yml/runs?event=pull_request_target&status=failure&per_page=100" \
+            --jq '.workflow_runs[] | select(.display_title == env.TITRE) | .id')
+          [ -n "$passages" ] || { echo "Aucun passage refusé à rejouer pour ce commit."; exit 1; }
+          for id in $passages; do gh api -X POST "$DEPOT/actions/runs/$id/rerun"; done

@@ -1,0 +1,9 @@
+{
+  "technologie": "typescript",
+  "sources": ["src"],
+  "critiques": ["src/**"],
+  "seuil": 100,
+  "exclusions": [{ "chemin": "src/bin.ts", "raison": "point d'entrée, lancé pour de vrai par test/bin.test.ts" }],
+  "risques": ["src/**"],
+  "dispenses": {}
+}

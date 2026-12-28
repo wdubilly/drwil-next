@@ -4,6 +4,9 @@ import { join } from "node:path";
 
 class ErreurGit extends Error {}
 
+/** `git grep` sort avec 1 quand il ne trouve rien : ce n'est pas une erreur. */
+const vide = (args: readonly string[], code: number | null): boolean => args[0] === "grep" && code === 1;
+
 function git(racine: string, ...args: string[]): string {
   const env = Object.fromEntries(Object.entries(process.env).filter(([nom]) => !nom.startsWith("GIT_")));
   const r = spawnSync("git", ["-c", "core.quotePath=false", ...args], {
@@ -13,7 +16,7 @@ function git(racine: string, ...args: string[]): string {
     maxBuffer: 1 << 28,
     timeout: 60_000,
   });
-  if (r.status !== 0) throw new ErreurGit(r.stderr);
+  if (r.status !== 0 && !vide(args, r.status)) throw new ErreurGit(r.stderr);
   return r.stdout;
 }
 
@@ -78,7 +81,29 @@ export function lignesModifiees(racine: string, base: string): Map<string, Set<n
   });
 }
 
+/** Fichiers de la base, au départ de la branche, qui contiennent ce motif, avec leur texte. */
+export function chercherDansBase(
+  racine: string,
+  base: string,
+  motif: string,
+): { fichier: string; texte: string }[] | null {
+  return ouNull(() => {
+    const depart = git(racine, "merge-base", base, "HEAD").trim();
+    const trouves = liste(git(racine, "grep", "-l", "-z", "-I", "-i", "-E", "--no-color", "-e", motif, depart, "--"));
+    return trouves.map((nom) => {
+      const fichier = nom.slice(depart.length + 1);
+      return { fichier, texte: git(racine, "show", nom) };
+    });
+  });
+}
+
 /** Vrai si le dossier de travail diffère du dernier commit, ou si git ne sait pas le dire. */
 export function modifie(racine: string): boolean {
   return ouNull(() => git(racine, "status", "--porcelain")) !== "";
+}
+
+/** « compte/dépôt » de l'origine, quelle que soit la forme de son adresse. */
+export function depotDistant(racine: string): string | undefined {
+  const adresse = ouNull(() => git(racine, "remote", "get-url", "origin").trim());
+  return /[/:]([^/:]+\/[^/]+?)(?:\.git)?\/?$/.exec(adresse ?? "")?.[1];
 }

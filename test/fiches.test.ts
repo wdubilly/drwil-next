@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { expect, test } from "vitest";
+import { motif } from "../src/motif.js";
 import { FICHES } from "../src/fiches/index.js";
 import { typescript } from "../src/fiches/typescript.js";
 
@@ -18,6 +19,22 @@ test("C7 : le noyau ne nomme ni technologie ni outil d'une fiche", () => {
     const texte = readFileSync(`src/${f}`, "utf8").toLowerCase();
     expect({ f, cites: interdits.filter((mot) => new RegExp(`\\b${mot}\\b`).test(texte)) }).toEqual({ f, cites: [] });
   }
+});
+
+test("TypeScript : ses réglages sont à risque, où qu'ils soient, et ses désactivations reconnues", () => {
+  const touche = (f: string) => typescript.regles.some((r) => motif(r).test(f));
+  const reglages = [
+    "package.json",
+    "paquets/a/package.json",
+    "tsconfig.build.json",
+    "eslint.config.ts",
+    ".gitleaksignore",
+  ];
+  expect(reglages.filter(touche)).toEqual(reglages);
+  expect(touche("src/config.ts")).toBe(false);
+  for (const texte of ["// @ts-ignore", "/* eslint-disable */", "/* v8 ignore next */", "// nosemgrep"])
+    expect(typescript.derogations.test(texte)).toBe(true);
+  expect(["a.test.ts", "a.spec.jsx", "a.ts"].filter(typescript.estTest)).toEqual(["a.test.ts", "a.spec.jsx"]);
 });
 
 test("TypeScript : ses outils viennent du projet, à la version choisie par lui", () => {

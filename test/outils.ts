@@ -70,5 +70,8 @@ export function fiche({
     commandes: { types: reussit, lint: reussit, format: reussit, secrets: reussit, ...commandes },
     tests: (rapports) => ({ programme: process.execPath, args: ["-e", script(rapports)] }),
     estCode: (f) => f.endsWith(".x"),
+    estTest: (f) => f.includes(".test."),
+    regles: ["outil.conf"],
+    derogations: /sans-controle/,
   };
 }

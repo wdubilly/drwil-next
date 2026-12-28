@@ -4,7 +4,13 @@ import { jugerCouverture, jugerDiff, sansExclus } from "../src/couverture.js";
 import { lireLcov } from "../src/lcov.js";
 import { CONFIG } from "./outils.js";
 
-const config = (plus: Partial<Config> = {}): Config => ({ ...CONFIG, exclusions: [], dispenses: {}, ...plus });
+const config = (plus: Partial<Config> = {}): Config => ({
+  ...CONFIG,
+  exclusions: [],
+  risques: [],
+  dispenses: {},
+  ...plus,
+});
 const lcov = lireLcov(
   [
     "DA:9,9",

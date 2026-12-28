@@ -32,9 +32,11 @@ export function lireCadrage(markdown: string): Cadrage {
   return { criteres, illisibles };
 }
 
+export const motifDe = (id: string): string => id.replace("-", "[-_]");
+
 /** `EQUIPE-3` est cité par « EQUIPE-3 : … » comme par `test_equipe_3_…`, mais pas par « EQUIPE-31 ». */
-function cite(id: string, nom: string): boolean {
-  return new RegExp(`(?<![A-Za-z0-9])${id.replace("-", "[-_]")}(?!\\d)`, "i").test(nom);
+export function cite(id: string, nom: string): boolean {
+  return new RegExp(`(?<![A-Za-z0-9])${motifDe(id)}(?!\\d)`, "i").test(nom);
 }
 
 function defautDe({ id }: Critere, cas: readonly CasDeTest[]): string[] {
@@ -43,7 +45,12 @@ function defautDe({ id }: Critere, cas: readonly CasDeTest[]): string[] {
   return cites.filter((c) => c.issue !== "réussi").map((c) => `${id} : test ${c.issue}, « ${c.nom} »`);
 }
 
-export function jugerCriteres({ criteres, illisibles }: Cadrage, cas: readonly CasDeTest[] | null): Constat {
+/** `dejaPris` : identifiants cités par un test avant ce changement, dont le succès ne prouverait rien de neuf. */
+export function jugerCriteres(
+  { criteres, illisibles }: Cadrage,
+  cas: readonly CasDeTest[] | null,
+  dejaPris: ReadonlySet<string> = new Set(),
+): Constat {
   const doubles = criteres.filter((c, i) => criteres.findIndex((d) => d.id === c.id) !== i);
   const malformes = [
     ...illisibles.map((l) => `critère sans identifiant lisible (attendu : « - EQUIPE-3 : … ») : ${l}`),
@@ -55,7 +62,11 @@ export function jugerCriteres({ criteres, illisibles }: Cadrage, cas: readonly C
   const testables = criteres.filter((c) => !c.humain);
   if (testables.length === 0) return { ...nonProuve(...humains), libre: "tous laissés au jugement humain" };
   if (!cas) return nonProuve("pas de rapport de tests");
-  const defauts = testables.flatMap((c) => defautDe(c, cas));
+  const defauts = testables.flatMap((c) =>
+    dejaPris.has(c.id)
+      ? [`${c.id} : identifiant déjà cité par un test avant ce changement, en prendre un neuf`]
+      : defautDe(c, cas),
+  );
   if (defauts.length > 0) return echec(...defauts);
   return prouve(`${String(testables.length)} critère(s) prouvé(s) par un test`, ...humains);
 }
