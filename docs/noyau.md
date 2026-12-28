@@ -1,6 +1,6 @@
 # Étape 3 : cadrage du noyau
 
-**Validé par le demandeur le 2026-12-28.** Rien n'est codé. Règles N1 à N15 : `docs/lecons-de-drwil.md`. Outils : `docs/preuves.md`.
+**Validé par le demandeur le 2026-12-28.** Règles N1 à N15 : `docs/lecons-de-drwil.md`. Outils : `docs/preuves.md`.
 
 ## But
 
@@ -90,7 +90,8 @@ Chacun est une PR, petite et annulable. Les lots 1 à 3 touchent à la CI ou aux
 **Repris de drwil** : le contrôle de couverture du code modifié (169 lignes, lit un rapport lcov, déjà indépendant du langage) avec ses
 tests. Le rejeu avec les règles de la branche principale sert de modèle, pas de copie : il est lié au reste de drwil.
 
-**Choix par défaut** : noyau en TypeScript, sans dépendance à l'exécution ; tests avec Vitest ; Linux à chaque PR, Windows et macOS au
+**Choix par défaut** : noyau en TypeScript, sans dépendance à l'exécution ; tests avec Vitest ; TypeScript 6 tant que
+typescript-eslint refuse la version 7 ; Linux à chaque PR, Windows et macOS au
 lot 4 puis avant chaque version ; installation depuis GitHub tant que le produit n'a pas son vrai nom.
 
 ## Quand s'arrêter

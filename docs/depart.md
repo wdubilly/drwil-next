@@ -1,6 +1,6 @@
 # Point de départ
 
-Décisions prises avec le demandeur le 2026-12-28. Rien n'est encore codé. Lire ensuite `docs/contexte.md` : le pilote, la façon de
+Décisions prises avec le demandeur le 2026-12-28. Lire ensuite `docs/contexte.md` : le pilote, la façon de
 travailler, les pièges déjà rencontrés.
 
 ## But
